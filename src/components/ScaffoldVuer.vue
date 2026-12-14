@@ -3119,7 +3119,7 @@ export default {
      */
     forceResize: function () {
       if (this.$module.zincRenderer) {
-        this.$module.zincRenderer.onWindowResize();
+        this.$module.zincRenderer.onWindowResize(true);
       }
     },
     syncControlCallback: function () {
