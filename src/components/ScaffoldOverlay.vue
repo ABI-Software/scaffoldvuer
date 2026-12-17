@@ -111,7 +111,10 @@ export default {
           topLayer.style.pointerEvents = 'none';
           const elementBelow = document.elementFromPoint(event.clientX, event.clientY);
           topLayer.style.pointerEvents = pointerEvents;
-          if (contentLayer.contains(elementBelow)) {
+          // Only skip when the pointer is still over the element it is reported to leave,
+          // i.e. it has only moved onto the top layer. Leaving one content element for
+          // another, e.g. a control to the canvas, must still reach its listeners.
+          if (event.target instanceof Node && event.target.contains(elementBelow)) {
             event.stopPropagation();
           }
         }
